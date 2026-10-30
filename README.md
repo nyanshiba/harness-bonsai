@@ -25,7 +25,7 @@ OpenCode v2 用ハーネス設定集。寝ている間にブレイクスルー�
 | 何のため | 何を使う |
 |---|---|
 | デフォルトの [system prompt](https://github.com/anomalyco/opencode/blob/dev/packages/core/src/session/runner/prompt/system.txt) ~~[(旧版)](https://github.com/anomalyco/opencode/tree/dev/packages/opencode/src/session/prompt/)~~ 及び [plan モード指示](https://github.com/anomalyco/opencode/blob/dev/packages/core/src/plugin/plan.ts), [tool guidance](https://github.com/anomalyco/opencode/blob/dev/packages/core/src/session/system-prompt.ts) の [モデル固有の指示](https://github.com/anomalyco/opencode/tree/dev/packages/core/src/plugin/system-prompt) や繰り返し表現を削除して、機能を維持したままコスト削減 | `agents/plan`, `build`, `build-auto` |
-| ビルトインツールの websearch や webfetch 、ブックマークやタブを蓄積した [nyanshiba/workers/linkding-mcp](https://github.com/nyanshiba/workers/tree/main/linkding-mcp) での裏取り調査。セキュリティやコンテキスト希釈の都合上 subagent にやらせるが、コストは増すかも。 | `AGENTS.md`, `opencode.json` の permissions, `agents/websearch-researcher`, `linkding-researcher`, `commands/grounding`, `skills/linkding-search`, `surveyor` |
+| ビルトインツールの websearch や webfetch 、ブックマークやタブを蓄積した [nyanshiba/workers/linkding-mcp](https://github.com/nyanshiba/workers/tree/main/linkding-mcp) での裏取り調査。プロンプトインジェクションへのワンクッション、コンテキスト希釈防止やコンテキストウィンドウの都合で subagent に委任するが、トータルコストは増すかも。 | `AGENTS.md`, `opencode.json` の permissions, `agents/websearch-researcher`, `linkding-researcher`, `commands/grounding`, `skills/linkding-search`, `surveyor` |
 | 俺の体調は本人でなく [trenerok/oura-mcp-server](https://github.com/trenerok/oura-mcp-server) でスマートリングに訊け。 | `health/opencode.json` |
 | セッションに別のプロジェクト(作業ディレクトリ)の skill やコンテキストを読ませ、触らせる。ビルトインの `opencode_session_move` が agents 用、 `/move` (`ctx.session.move`) はユーザー用。 | `plugins/session-move` |
 | 別のセッションの文脈・動機を取得して、 Surrogation されまくった手の施しようのない Slop を、文体がキモいだけの修正可能な Slop に。現在のハーネスは電脳でもアミュスフィアでもないので、並列化で言外に意図を読み取ったり、アバターが不意に涙を流してしまうことで家族仲を円滑にすることはないよ。 | `plugins/handoff`, `skills/motive-salvage` |
@@ -49,6 +49,7 @@ AGENTS.md に書いたのに○○しやがった(してくれなかった)！�
 |---|---|
 | LLM に全幅の信頼を置き、生身は移動, 仕事, 料理, 風呂などに勤しむ。娯楽しながらや安眠は難しいかも。 Codex でいうところのフルアクセス | `opencode.json の build-auto permissions` |
 | 同じディレクトリ・ファイルについて何度も ask される煩わしさを1回にする | `plugins/ask-once` |
+| websearch, webfetch の混乱防止 | `plugins/jev-lens` |
 | [@am09_21](https://x.com/am09_21/status/2097596822134968603) の 2. を参考に、人間とAIを分離し、外側は人間が査読するだけにして定期実行と採否判定を自動化する。ぶっちゃけそんなネタないし 1. をやるべきだったかも。 | `agents/feed-triage`, `commands/feed-triage`, `cli.json` の loop plugin |
 | Web 表示の E2E テストの自動化 | `playwright/opencode.json` |
 

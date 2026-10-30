@@ -9,7 +9,13 @@
     "/root/.config/opencode/plugins/service-guard",
     "/root/.config/opencode/plugins/session-move",
     "/root/.config/opencode/plugins/writing-hints",
-    "/root/.config/opencode/plugins/handoff"
+    "/root/.config/opencode/plugins/handoff",
+    {
+      "package": "/root/.config/opencode/plugins/jev-lens",
+      "options": {
+        "mode": "shadow"
+      }
+    }
   ],
   "websearch": {
     "provider": "parallel"
