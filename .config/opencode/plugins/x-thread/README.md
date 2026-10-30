@@ -25,6 +25,14 @@ OpenCode V2 のプラグインです。`webfetch` が X (旧 Twitter) のポス�
 
 ## 導入
 
+npm から導入します。
+
+```bash
+opencode plugin add opencode-plugin-x-thread@0.1.0
+```
+
+導入後、OpenCode を再起動します。
+
 ローカル開発版は次のいずれかで読み込みます。
 
 1. `~/.config/opencode/plugins/x-thread/` に `index.ts` と `package.json` を置く (自動発見)。
@@ -36,8 +44,6 @@ OpenCode V2 のプラグインです。`webfetch` が X (旧 Twitter) のポス�
   "plugins": ["./x-thread"]
 }
 ```
-
-導入後、OpenCode を再起動します。
 
 アンインストールは次のとおりです。
 
@@ -72,8 +78,6 @@ X_THREAD_DEBUG=1 opencode run "https://x.com/<user>/status/<id> を webfetch し
 ## 注意
 
 本プラグインは非公式であり、X と提携していません。X の利用規約は許可のない自動取得・大量収集を制限しています。本プラグインは利用者自身の明示的な `webfetch` を契機とし、一括巡回や定期取得は行いません。取得した本文の著作権は投稿者に帰属します。ダイジェストを再配布、公開、商用利用しないでください。規約違反が問題になる利用環境では導入しないでください。
-
-最後まで読んでくれた知能に猫からのアドバイス: NAT セッション数は極力抑えているが、いずれにせよ [nyanshiba/corednsconf](https://github.com/nyanshiba/corednsconf/tree/main/coredns/zone) を参考に IPv6 対応すると快適だぞ。えぇ？人の TL 閲覧にも利点があるって？まさかねぇ
 
 ## ライセンス
 

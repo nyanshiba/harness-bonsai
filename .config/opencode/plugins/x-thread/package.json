@@ -12,7 +12,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@opencode/plugin": "^2.0.14"
+    "@opencode/plugin": "2.2.0"
   },
   "keywords": ["opencode", "opencode-plugin", "x", "twitter", "thread"]
 }

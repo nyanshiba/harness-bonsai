@@ -9,16 +9,7 @@
     "/root/.config/opencode/plugins/service-guard",
     "/root/.config/opencode/plugins/session-move",
     "/root/.config/opencode/plugins/writing-hints",
-    "/root/.config/opencode/plugins/handoff",
-    {
-      "package": "/root/.config/opencode/plugins/rate-limit-command",
-      "options": {
-        "command": {
-          "executable": "/usr/bin/networkctl",
-          "args": ["reconfigure", "eth0"]
-        }
-      }
-    }
+    "/root/.config/opencode/plugins/handoff"
   ],
   "websearch": {
     "provider": "parallel"
@@ -60,7 +51,7 @@
       ]
     },
     "general": { "disabled": true },
-    "explorer": { "disabled": true },
+    "explore": { "disabled": true },
     "websearch-researcher": {
       "permissions": [
         { "action": "webfetch", "resource": "*", "effect": "allow" },

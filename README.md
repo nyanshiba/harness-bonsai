@@ -27,7 +27,7 @@ OpenCode v2 用ハーネス設定集。寝ている間にブレイクスルー�
 | デフォルトの [system prompt](https://github.com/anomalyco/opencode/blob/dev/packages/core/src/session/runner/prompt/system.txt) ~~[(旧版)](https://github.com/anomalyco/opencode/tree/dev/packages/opencode/src/session/prompt/)~~ 及び [plan モード指示](https://github.com/anomalyco/opencode/blob/dev/packages/core/src/plugin/plan.ts), [tool guidance](https://github.com/anomalyco/opencode/blob/dev/packages/core/src/session/system-prompt.ts) の [モデル固有の指示](https://github.com/anomalyco/opencode/tree/dev/packages/core/src/plugin/system-prompt) や繰り返し表現を削除して、機能を維持したままコスト削減 | `agents/plan`, `build`, `build-auto` |
 | ビルトインツールの websearch や webfetch 、ブックマークやタブを蓄積した [nyanshiba/workers/linkding-mcp](https://github.com/nyanshiba/workers/tree/main/linkding-mcp) での裏取り調査。セキュリティやコンテキスト希釈の都合上 subagent にやらせるが、コストは増すかも。 | `AGENTS.md`, `opencode.json` の permissions, `agents/websearch-researcher`, `linkding-researcher`, `commands/grounding`, `skills/linkding-search`, `surveyor` |
 | 俺の体調は本人でなく [trenerok/oura-mcp-server](https://github.com/trenerok/oura-mcp-server) でスマートリングに訊け。 | `health/opencode.json` |
-| セッションに別のプロジェクト(作業ディレクトリ)の skill やコンテキストを読ませ、触らせる | `plugins/session-move` |
+| セッションに別のプロジェクト(作業ディレクトリ)の skill やコンテキストを読ませ、触らせる。ビルトインの `opencode_session_move` が agents 用、 `/move` (`ctx.session.move`) はユーザー用。 | `plugins/session-move` |
 | 別のセッションの文脈・動機を取得して、 Surrogation されまくった手の施しようのない Slop を、文体がキモいだけの修正可能な Slop に。現在のハーネスは電脳でもアミュスフィアでもないので、並列化で言外に意図を読み取ったり、アバターが不意に涙を流してしまうことで家族仲を円滑にすることはないよ。 | `plugins/handoff`, `skills/motive-salvage` |
 | 会話のコンテキストを**ユーザーのプロンプト付き**で [Cloudflare Temporary Accounts](https://blog.cloudflare.com/ja-jp/temporary-accounts/) で公開。真意を隠して出力だけ公開するから Slop って言われんだよ。 | `skills/publish-cot` |
 
@@ -49,7 +49,6 @@ AGENTS.md に書いたのに○○しやがった(してくれなかった)！�
 |---|---|
 | LLM に全幅の信頼を置き、生身は移動, 仕事, 料理, 風呂などに勤しむ。娯楽しながらや安眠は難しいかも。 Codex でいうところのフルアクセス | `opencode.json の build-auto permissions` |
 | 同じディレクトリ・ファイルについて何度も ask される煩わしさを1回にする | `plugins/ask-once` |
-| rate-limit 時に固定動作させたいやんごとなき理由があるとか | `plugins/rate-limit-command`, `opencode.json` の plugins.options.command |
 | [@am09_21](https://x.com/am09_21/status/2097596822134968603) の 2. を参考に、人間とAIを分離し、外側は人間が査読するだけにして定期実行と採否判定を自動化する。ぶっちゃけそんなネタないし 1. をやるべきだったかも。 | `agents/feed-triage`, `commands/feed-triage`, `cli.json` の loop plugin |
 | Web 表示の E2E テストの自動化 | `playwright/opencode.json` |
 
@@ -78,7 +77,7 @@ AGENTS.md に書いたのに○○しやがった(してくれなかった)！�
       # 反映
       opencode2 reload
       ```
-    - `plugins/` — OpenCode 固有のサーバープラグイン。サーバー側で動くため TUI・Web・API の全クライアントから有効になる (`@opencode/plugin/tui` の CLI プラグインとは別物で、ここには置かない)。動作には、各ディレクトリで依存関係のインストール `bun install` が必須 (`npm install` でもよい)。
+    - `plugins/` — OpenCode 固有のサーバープラグイン。サーバー側で動くため TUI・Web・API の全クライアントから有効になる (`@opencode/plugin/tui` の CLI プラグインとは別物で、ここには置かない)。動作には、各ディレクトリで依存関係のインストール `bun install` が必須 (`npm install` でもよい)。ハードリンクが効くよう、全 plugins で同じバージョンに揃えることを推奨。
       ```sh
       export PATH="$HOME/.bun/bin:$PATH"
       for d in ~/.config/opencode/plugins/*/; do (cd "$d" && bun install); done
@@ -145,10 +144,24 @@ bun --version
 
 ### opencode
 
+`@opencode/cli@v2.2.0` 以降では、 `bun install -g` の postinstall が 4 variant (`x64`, `x64-musl`, `x64-baseline`, `x64-baseline-musl`) すべてインストールしてしまい、容量は 1GB 弱。
+
+| 環境 | variant |
+|---|---|
+| Linux x64, glibc, AVX2 あり | `@opencode/cli-linux-x64` |
+| Linux x64, glibc, AVX2 なし | `@opencode/cli-linux-x64-baseline` |
+| Linux x64, musl | `@opencode/cli-linux-x64-musl` |
+| Linux x64, musl, AVX2 なし | `@opencode/cli-linux-x64-baseline-musl` |
+| Linux arm64 | `@opencode/cli-linux-arm64` |
+
+Linux x64 (glibc, AVX2) なら下記があればよい。
 ```sh
 export PATH="$HOME/.bun/bin:$PATH"
-bun install -g --trust @opencode/cli
+bun install -g --omit=optional --trust @opencode/cli @opencode/cli-linux-x64
 opencode --version
+
+# 更新
+bun update -g --omit=optional --trust @opencode/cli @opencode/cli-linux-x64
 ```
 
 `opencode` と `opencode2` は同一バイナリへのリンクである。どちらで起動してもよい。
