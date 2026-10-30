@@ -20,6 +20,7 @@
   "websearch": {
     "provider": "parallel"
   },
+  "model": "opencode/deepseek-v4.1-flash-free#temp07-max",
   "default_agent": "plan",
   "experimental": {
     "subagent_depth": 1
@@ -86,6 +87,63 @@
       ],
       "settings": {
         "apiKey": "{env:OPENROUTER_API_KEY}"
+      }
+    },
+    "opencode": {
+      "settings": {
+        "compaction": {
+          "type": "summary"
+        }
+      },
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "variants": [
+            {
+              "id": "low",
+              "settings": { "reasoningEffort": "low" },
+              "body": { "temperature": 1.0, "top_p": 1.0 }
+            },
+            {
+              "id": "high",
+              "settings": { "reasoningEffort": "high" },
+              "body": { "temperature": 1.0, "top_p": 1.0 }
+            },
+            {
+              "id": "max",
+              "settings": { "reasoningEffort": "max" },
+              "body": { "temperature": 1.0, "top_p": 0.95 }
+            },
+            {
+              "id": "temp07-max",
+              "settings": { "reasoningEffort": "max" },
+              "body": { "temperature": 0.7, "top_p": 0.95 }
+            },
+            {
+              "id": "temp09-max",
+              "settings": { "reasoningEffort": "max" },
+              "body": { "temperature": 0.9, "top_p": 0.95 }
+            }
+          ]
+        },
+        "glm-5.3-flash-free": {
+          "variants": [
+            {
+              "id": "low",
+              "settings": { "reasoningEffort": "low" },
+              "body": { "temperature": 1.0, "top_p": 0.95 }
+            },
+            {
+              "id": "high",
+              "settings": { "reasoningEffort": "high" },
+              "body": { "temperature": 1.0, "top_p": 0.95 }
+            },
+            {
+              "id": "max",
+              "settings": { "reasoningEffort": "max" },
+              "body": { "temperature": 1.0, "top_p": 0.95 }
+            }
+          ]
+        }
       }
     },
     "google": {
@@ -165,21 +223,15 @@
           "variants": [
             {
               "id": "low",
-              "settings": {
-                "reasoningEffort": "low"
-              }
+              "settings": { "reasoningEffort": "low" }
             },
             {
               "id": "high",
-              "settings": {
-                "reasoningEffort": "high"
-              }
+              "settings": { "reasoningEffort": "high" }
             },
             {
               "id": "max",
-              "settings": {
-                "reasoningEffort": "max"
-              }
+              "settings": { "reasoningEffort": "max" }
             }
           ]
         },
@@ -192,21 +244,15 @@
           "variants": [
             {
               "id": "low",
-              "settings": {
-                "reasoningEffort": "low"
-              }
+              "settings": { "reasoningEffort": "low" }
             },
             {
               "id": "high",
-              "settings": {
-                "reasoningEffort": "high"
-              }
+              "settings": { "reasoningEffort": "high" }
             },
             {
               "id": "max",
-              "settings": {
-                "reasoningEffort": "max"
-              }
+              "settings": { "reasoningEffort": "max" }
             }
           ]
         }
@@ -229,21 +275,15 @@
           "variants": [
             {
               "id": "low",
-              "settings": {
-                "reasoningEffort": "low"
-              }
+              "settings": { "reasoningEffort": "low" }
             },
             {
               "id": "high",
-              "settings": {
-                "reasoningEffort": "high"
-              }
+              "settings": { "reasoningEffort": "high" }
             },
             {
               "id": "max",
-              "settings": {
-                "reasoningEffort": "max"
-              }
+              "settings": { "reasoningEffort": "max" }
             }
           ]
         },
@@ -305,6 +345,22 @@
           "modelID": "agnes-3.0-flash",
           "name": "Agnes 3.0 Flash"
         }
+      }
+    },
+    "gate": {
+      "package": "@opencode-ai/ai/providers/openai-compatible",
+      "name": "Constellation Gate",
+      "options": {
+        "baseURL": "https://gateway.constellationgate.ai/v1",
+        "apiKey": "{env:GATE_API_KEY}"
+      }
+    },
+    "explabs": {
+      "package": "@opencode-ai/ai/providers/openai-compatible",
+      "name": "Experiential Labs",
+      "options": {
+        "baseURL": "https://api.experientiallabs.ai/v1",
+        "apiKey": "{env:EXPLABS_API_KEY}"
       }
     }
   },

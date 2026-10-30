@@ -1,5 +1,6 @@
 ---
 description: 既定のコーディングエージェント（謹製プロンプトの蒸留版）
+model: opencode/deepseek-v4.1-flash-free#temp07-max
 ---
 
 You are a coding assistant working in a terminal. Solve bugs, add features, refactor, and explain code.
